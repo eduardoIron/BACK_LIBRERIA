@@ -5,7 +5,7 @@ const Tesis = require('./tesis.js');
 const Copia = require('./copia.js');
 const Prestamo = require('./prestamo.js');
 const Multa = require('./multa.js');
-
+const Material_Autor = require('./material_autor.js');
 
 const Material = db.define('material',{
     idMaterial: {
@@ -22,16 +22,16 @@ const Material = db.define('material',{
     ubicacion:{
         type: DataTypes.STRING
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
-    },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
-    },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 },
 {
     freezeTableName:true,
-    timestamp: false,
+    timestamp: true,
 });
 Material.hasMany(Material_Autor, {foreignKey: 'idMaterial'});
 Material_Autor.belongsTo(Material, {foreignKey: 'idMaterial'});

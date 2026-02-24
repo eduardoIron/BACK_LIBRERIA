@@ -19,18 +19,24 @@ const Administrador = db.define('administrador', {
     nombre:{
         type: DataTypes.STRING,
     },
-    rol:{
+    auth:{
         type: DataTypes.STRING,
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
+    rol:{
+        type: DataTypes.CHAR,
     },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
+    estatus:{
+        type: DataTypes.CHAR,
     },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 },{
     freezeTableName: true,
-    timestamps: false,
+    timestamps: true,
 });
 
 module.exports = Administrador;

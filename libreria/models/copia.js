@@ -10,21 +10,21 @@ const Copia = db.define('copia', {
     },
     numCopia:{
         type: DataTypes.INTEGER,
-        primaryKey: truen,
+        primaryKey: true,
         autoIncrement: true,
     },
     estado:{
         type: DataTypes.STRING
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
-    },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
-    },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 },{
     freezeTableName: true,
-    timestamps: false,
+    timestamps: true,
 });
 
 Copia.hasOne(Prestamo,{foreignkey: 'numCopia'});

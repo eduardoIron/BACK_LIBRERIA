@@ -13,16 +13,16 @@ const Autor = db.define('autor',{
     nacionalidad:{
         type: DataTypes.STRING,
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
-    },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
-    },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 },
 {
     freezeTablesName: true,
-    timestamps: false
+    timestamps: true
 });
 Autor.hasMany(Material_Autor, {foreignKey: 'idAutor'});
 Material_Autor.belongsTo(Autor, {foreignKey: 'idAutor'});

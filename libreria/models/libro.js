@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const { db } = require('../database/config');
+const {db} = require('../database/config.js');
 const Material = require('./material');
 
 const Libro = db.define('libro', {
@@ -21,16 +21,16 @@ const Libro = db.define('libro', {
         type:DataTypes.STRING,
 
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
-    },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
-    },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 
 },{
     freezeTableName: true,
-    timestamps: false,
+    timestamps: true,
 });
 
 

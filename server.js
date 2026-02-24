@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const logger = require('morgan');
+//require('./libreria/models/index.js'); 
 const {db} = require('./libreria/database/config.js');
 
 class Server {
@@ -17,8 +18,8 @@ class Server {
         try{
             await db.authenticate();
             console.log('Conexion exitosa con la base de datos');
-            // await db.sync(); 
-            // console.log('Tablas sincronizadas correctamente');
+            await db.sync(); 
+            console.log('Tablas sincronizadas correctamente');
 
         }catch(error){
             console.log(error);

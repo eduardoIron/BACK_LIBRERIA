@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const {db} = require('../database/config');
+const {db} = require('../database/config.js');
 const { Tesis } = require('./tesis');
 
 const Tesis_Director = db.define('tesis_director', {
@@ -14,18 +14,18 @@ const Tesis_Director = db.define('tesis_director', {
     gradoAcademico: {
         type: DataTypes.STRING,
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
-    },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
-    },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 },{
     freezeTableName: true,
-    timestamps: false,
+    timestamps: true,
 });
 
-Tesis.hasOne(Tesis_Director, {foreignkey:'idDirector'});
-Tesis_Director.belongsTo(Tesis,{foreignkey:'idDirector'});
+Tesis_Director.hasMany(Tesis, {foreignkey:'idDirector'});
+Tesis.belongsTo(Tesis_Director,{foreignkey:'idDirector'});
 
 module.exports = Tesis_Director;

@@ -1,0 +1,14 @@
+require('./material');
+require('./libro');
+//require('./tesis');
+//require('./tesis_director');
+require('./tipo_lector');
+require('./lector');
+require('./multa');
+require('./prestamo');
+require('./copia');
+require('./autor');
+require('./material_autor');
+require('./bitacora');
+require('./administrador');
+require('./bitacora');

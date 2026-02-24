@@ -1,7 +1,7 @@
 const {DataTypes} = require('sequelize');
 const {db} = require('../database/config.js');
 
-const Bitacora = db.define('define', {
+const Bitacora = db.define('bitacora', {
     idBitacora:{
         type: DataTypes.INTEGER,
         primaryKey: true,
@@ -10,15 +10,15 @@ const Bitacora = db.define('define', {
     accion:{
         type: DataTypes.STRING,
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
-    },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
-    },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 },{
     freezeTableName: true,
-    timestamps: false,
+    timestamps: true,
 }); 
 
 module.exports = Bitacora; 

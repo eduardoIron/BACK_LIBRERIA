@@ -19,7 +19,7 @@ const Lector = db.define('lector',{
         type: DataTypes.STRING,
     },
     tipoLector:{
-        type: DataTypes.STRING,
+        type: DataTypes.CHAR,
     },
     nombre:{
         type:DataTypes.STRING,
@@ -31,7 +31,7 @@ const Lector = db.define('lector',{
         type: DataTypes.STRING,
     },
     estado:{
-        type: DataTypes.STRING,
+        type: DataTypes.CHAR,
     },
     fechaRegistro:{
         type: DataTypes.DATEONLY,
@@ -39,15 +39,15 @@ const Lector = db.define('lector',{
     fechaVencimiento:{
         type: DataTypes.DATEONLY,
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
-    },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
-    },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 },{
     freezeTableName: true,
-    timestamps: false,
+    timestamps: true,
 });
 
 Lector.hasMany(Prestamo,{foreignkey: 'idLector'});

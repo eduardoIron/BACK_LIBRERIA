@@ -25,15 +25,15 @@ const Prestamo = db.define('prestamo',{
     conteoRenovacion: {
         type: DataTypes.INTEGER,
     },
-    fechaCreacion: {
-        type: DataTypes.DATE,
-    },
-    fechaActualizacion: {
-        type: DataTypes.DATE,
-    },
+    // fechaCreacion: {
+    //     type: DataTypes.DATE,
+    // },
+    // fechaActualizacion: {
+    //     type: DataTypes.DATE,
+    // },
 },{
     freezeTableName: true,
-    timestamps: false,
+    timestamps: true,
 });
 
 module.exports = Prestamo;
